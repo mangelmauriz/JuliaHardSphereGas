@@ -1,3 +1,13 @@
+include("../../src/HardSpheres.jl")
+
+module definitions
+
+export init_gas, update_positions!, time_step!
+
+using ..HardSpheres, StructArrays, StaticArrays, Random, Distributions
+
+const kB = 1.380649E-23
+
 """
 init_gas(N, L, R, m, T)
 # Summary
@@ -22,7 +32,7 @@ function init_gas(N::Integer, L::Real, R::Real, m::Real, T::Real)
 		θ = rand() * π
 		φ = rand() * 2π
 		v = MVector{3,Float64}(pₚ/m * [sin(θ)*cos(φ), sin(θ)*sin(φ), cos(θ)])
-		particles[i] = particle(r, v, m, R)
+		particles[i] = Particle(r, v, m, R)
 	end
 	return StructArray(particles)
 end
@@ -49,6 +59,7 @@ Applies a complete time_step by applying a rectilinear uniform movement for each
 - `list`: StructArray that contains the system.
 - `dt`: Length of the time step.
 - `L`: Length of the box.
+
 # Returns
 The number of collisions between particles.
 """
@@ -59,3 +70,4 @@ function time_step!(list::StructArray{<:Particle}, dt::Real, L::Real)
 	return n_colls
 end
 
+end
