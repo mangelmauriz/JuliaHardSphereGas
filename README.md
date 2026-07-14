@@ -1,6 +1,6 @@
 # Julia_Hard-Spheres_Gas
 
-**WIP** A time-driven hard-sphere gas simulation written in pure Julia.
+A time-driven hard-sphere gas simulation written in pure Julia.
 
 ![Demo](demo.webp)
 
