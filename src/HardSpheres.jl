@@ -5,12 +5,12 @@ using StaticArrays, StructArrays, LinearAlgebra
 export Particle, walls!, collision_test, apply_collisions!
 
 """
-Particle
-# Summary
+	Particle
+
 A mutable struct that represents a particle in the gas.
 # Arguments
 - `r`: Center position.
-- `v`: Particle speed.
+- `v`: Particle velocity.
 - `m`: Mass.
 - `R`: Particle radius.
 """
@@ -22,12 +22,14 @@ mutable struct Particle
 end
 
 """
-walls!(list, L)
-# Summary
-Checks if the particles are out of boundaries, displace them to the wall and reflect the velocity component perpendicular to the wall.
+	walls!(list, L)
+
+Checks whether the particles are out of boundaries, moves them back to the corresponding wall, and reflects the velocity component perpendicular to the wall.
+
 # Arguments
-- `list`: StructArray that contains the system.
+- `list`: StructArray containing the system.
 - `L`: Length of the box.
+
 """
 function walls!(list::StructArray{<:Particle}, L)
 	@inbounds for particle in list
@@ -43,9 +45,10 @@ function walls!(list::StructArray{<:Particle}, L)
 end
 
 """
-periodic!(list, L)
-# Summary
-Checks if the particles are out of boundaries and displace them to the opposite wall.
+	periodic!(list, L)
+
+Checks whether the particles are out of boundaries and moves them to the opposite side of the box.
+
 # Arguments
 - `list`: StructArray that contains the system.
 - `L`: Length of the box.
@@ -63,13 +66,15 @@ function periodic!(list::StructArray{<:Particle}, L::Real)
 end
 
 """
-collision_test(list)
-# Summary
-Returns a list with overlaping particles.
+	collision_test(list)
+
+Returns a list of overlapping particle pairs.
+
 # Arguments
 - `list`: StructArray that contains the system.
+
 # Returns
-A list of tuples with the particles that are overlaping.
+A list of tuples containing the indices overlapping particle pairs.
 """
 function collision_test(list::StructArray{<:Particle})
 	list_coll = Tuple{Int, Int}[]
@@ -87,11 +92,13 @@ function collision_test(list::StructArray{<:Particle})
 end	
 
 """
-apply_collisions!(list)
-# Summary
-Performs a pairwise check of overlaping particles with `collision_test`, moves them to the time they are in contact, and applies an ellastic collision.
+	apply_collisions!(list)
+
+Performs a pairwise collision check using `collision_test`, moves colliding particles back to the instant of contact, and applies an elastic collision.
+
 # Arguments
 - `list`: StructArray that contains the system.
+
 # Returns
 The number of collisions between particles.
 """

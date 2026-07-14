@@ -9,9 +9,9 @@ using ..HardSpheres, StructArrays, StaticArrays, Random, Distributions
 const kB = 1.380649E-23
 
 """
-init_gas(N, L, R, m, T)
-# Summary
-Initializes `N` particles with mass `m` and radius `R` contained in a box of length `L` with a kinetic energy sampled from the Maxwell-Boltzmann distribution at temperature `T`.
+	init_gas(N, L, R, m, T)
+
+Initializes `N` particles of mass `m` and radius `R` inside a cubic box of length `L`. The inicial velocities are initialized according to the Maxwell-Boltzmann distribution at temperature `T`.
 
 # Arguments
 - `N`: Total number of particles.
@@ -21,7 +21,7 @@ Initializes `N` particles with mass `m` and radius `R` contained in a box of len
 - `T`: Absolute temperature that determines the speed of the particles.
 
 # Returns
-An StructArray with the generated system.
+An StructArray containing the system.
 """
 function init_gas(N::Integer, L::Real, R::Real, m::Real, T::Real)
 	particles = Vector{Particle}(undef, N)
@@ -38,12 +38,12 @@ function init_gas(N::Integer, L::Real, R::Real, m::Real, T::Real)
 end
 
 """
-update_positions!(list,dt)
-# Summary
-Applies a rectilinear uniform movement for each particle.
+	update_positions!(list,dt)
+
+Advances each particle assuming uniform rectilinear movement.
 
 # Arguments
-- `list`: StructArray that contains the system.
+- `list`: StructArray containing the system.
 - `dt`: Length of the time step.
 """
 function update_positions!(list::StructArray{<:Particle}, dt::Real)
@@ -51,12 +51,12 @@ function update_positions!(list::StructArray{<:Particle}, dt::Real)
 end
 
 """
-time_step!(list, dt, L)
-# Summary
-Applies a complete time_step by applying a rectilinear uniform movement for each particle using the function `update_positions!` and then applies collisions with the walls of the container and between particles of the system using the functions `walls!` and `àpply_collisions!` respectively.
+	time_step!(list, dt, L)
+
+Performs a complete time step by first updating the particle positions using `update_positions!`, then handling collisions with the walls of the container using `walls!`, and resolving particle-particle collisions using `apply_collisions!`.
 
 # Arguments
-- `list`: StructArray that contains the system.
+- `list`: StructArray containing the system.
 - `dt`: Length of the time step.
 - `L`: Length of the box.
 
