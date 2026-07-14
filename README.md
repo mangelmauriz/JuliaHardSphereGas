@@ -17,7 +17,7 @@ Notice that in this module there is no functions for evolving the system in time
 
 ## Experiments
 > [!CAUTION]
-> In order to run the simulations, Makie 0.24 ir required.
+> In order to run the experiments, **Makie 0.24 or later is required**.
 ### Classic
 In this experiment a hard sphere gas contained in a rigid and adiabatic box is simulated. In order to gain further insight, two additional plots are provided: a histogram of $|v|$ compared against the Maxwell-Boltzmann distribution; and a plot of the number of collisions between particles in each step.
 
