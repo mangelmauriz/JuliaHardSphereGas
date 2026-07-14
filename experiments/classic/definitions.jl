@@ -2,7 +2,7 @@ include("../../src/HardSpheres.jl")
 
 module definitions
 
-export init_gas, update_positions!, time_step!
+export init_gas, update_positions!, time_step!, kB
 
 using ..HardSpheres, StructArrays, StaticArrays, Random, Distributions
 
