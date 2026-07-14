@@ -1,24 +1,28 @@
 # Julia_Hard-Spheres_Gas
 
-**WIP** A time driven hard sphere gas simulation in pure Julia.
+**WIP** A time-driven hard-sphere gas simulation written in pure Julia.
 
 ![Demo](demo.webp)
 
 ## Overview
-The `HardSpheres` module contains all the functions that are more or less general for all kind of experiments with a `HardSpheres` gas.
 
-1. `Particle`: A mutable struct meant to represent a particle.
-2. `Walls!`: A function that detects the particles outside the boundaries of the box, moves them to the wall and reflects the component perpendicular to the respective wall.
-3. `Periodic!`: Meant to simulate periodic boundary conditions.
-4. `collision_test`: A function that checks pair-wise overlaps between spheres. Please note that there should not be needed to use this function alone as `apply_collisions!` already uses this function.
-5. `apply_collisions!`: A function that uses `collision_test` for detecting particles that should collide, for evolving them backward in time right through the moment they are in contact. Then it applies an elastic collision in a pair-wise fashion.
+The `HardSpheres` module contains the core functionality that is generally useful for hard-sphere gas simulations.
 
-Notice that in this module there is no functions for evolving the system in time as there are quite dependant of the problem we wish to simulate. In that regard, examples are provided in the folder `experiments`.
+1. `Particle`: A mutable struct representing a particle.
+2. `Walls!`: Detects particles that have crossed the boundaries of the simulation box, moves them back to the corresponding wall, and reflects the velocity component perpendicular to that wall.
+3. `Periodic!`: Applies periodic boundary conditions.
+4. `collision_test`: Checks for overlaps between particles in a pairwise fashion. In most cases, this function does not need to be called directly, as it is already used by `apply_collisions!`.
+5. `apply_collisions!`: Uses `collision_test` to detect pairs of particles that should collide, rewinds them to the exact instant of contact, and then resolves the collision by applying an elastic collision.
+
+Note that this module does not include functions for advancing the system in time, as the time integration strategy depends on the specific problem being simulated. Example implementations are provided in the `experiments` folder.
 
 ## Experiments
-> [!CAUTION]
-> In order to run the experiments, **Makie 0.24 or later is required**.
-### Classic
-In this experiment a hard sphere gas contained in a rigid and adiabatic box is simulated. In order to gain further insight, two additional plots are provided: a histogram of $|v|$ compared against the Maxwell-Boltzmann distribution; and a plot of the number of collisions between particles in each step.
 
-The additional functions needed to carry over this experiment are defined in the file `definitions.jl` along with the parameters in the file `parameters.jl`.
+> [!CAUTION]
+> To run the experiments, **Makie 0.24 or later is required**.
+
+### Classic
+
+This experiment simulates a hard-sphere gas confined within a rigid, adiabatic box. To provide additional insight into the system's behavior, two supplementary plots are included: a histogram of the particle speed, $|v|$, compared with the Maxwell–Boltzmann distribution, and a plot showing the number of particle collisions at each simulation step.
+
+The additional functions required for this experiment are defined in `definitions.jl`, while the simulation parameters are specified in `parameters.jl`.
