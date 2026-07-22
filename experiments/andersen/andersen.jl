@@ -95,5 +95,3 @@ while isopen(screen)
 	ylims!(ax_temp)
 	sleep(1E-5)
 end
-
-T_inst(gas)
