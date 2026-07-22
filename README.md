@@ -32,9 +32,7 @@ The additional functions required for this experiment are defined in `definition
 This experiment aims to reproduce a canonical distribution by coupling the system to an Andersen thermostat. The Andersen thermostat is stochastic: at each time step, every particle has a probability `ν` of undergoing a collision event with the heat bath.
 
 When a collision occurs, the particle velocity is replaced by a new velocity sampled from the Maxwell–Boltzmann distribution corresponding to the thermostat temperature. Each velocity component is independently drawn from a Gaussian distribution with variance
-$$
-\sigma^2 = \frac{k_B T_{\text{bath}}}{m}
-$$
+$$\sigma^2 = \frac{k_B T_{\text{bath}}}{m}$$
 
 where $T_{\text{bath}}$ is the thermostat temperature, $m$ is the particle mass, and $k_B$ is the Boltzmann constant.
 
