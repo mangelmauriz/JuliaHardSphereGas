@@ -22,7 +22,7 @@ f(v) = N * Δv * √((2m^3)/(π*(kB*T_bath)^3))v^2*exp(-m*v^2/(2*kB*T_bath))
 gas = init_gas(N,L,R,m,T)
 fig = Figure(size=(840,640),backgroundcolor = RGBf(0.98, 0.98, 0.98))
 # Creates the 3d visualization axis.
-screen = display(fig; framerate=60,title="Hard Sphere Gas N=$N T=$T K",focus_on_show=true)
+screen = display(fig; framerate=60,title="Hard Sphere Gas",focus_on_show=true)
 
 ax = Axis3(
 	fig[2,2],protrusions = (0, 0, 0, 0),
